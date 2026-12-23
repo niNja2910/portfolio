@@ -1,0 +1,1555 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yashwant Kumar — The Evolution of a Builder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="239e02405ab3583f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian': '#08090B',
+        'deep-charcoal': '#111318',
+        'graphite': '#1B1D22',
+        'warm-ivory': '#F2EFE8',
+        'soft-white': '#F7F7F4',
+        'muted-grey': '#9699A2',
+        'burnt-orange': '#FF683D',
+        'champagne-gold': '#D7B982',
+        'steel-blue': '#7995C6',
+        'dark-surface': '#08090B',
+        'dark-surface-container-low': '#111318',
+        'dark-surface-container': '#1B1D22',
+        'dark-surface-container-high': '#23262E',
+        'dark-on-surface': '#F2EFE8',
+        'dark-on-surface-bright': '#F7F7F4',
+        'dark-on-surface-variant': '#9699A2',
+        'dark-primary': '#FF683D',
+        'dark-on-primary': '#08090B',
+        'dark-secondary': '#7995C6',
+        'dark-on-secondary': '#08090B',
+        'dark-tertiary': '#D7B982',
+        'dark-on-tertiary': '#08090B',
+        'dark-outline': '#2C303A',
+        'dark-outline-variant': '#1E2128',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['84px', { lineHeight: '88px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '450ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    html { background-color: #08090B; color: #F2EFE8; }
+    body { overflow-x: hidden; }
+    .arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(44, 48, 58, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(44, 48, 58, 0.22) 1px, transparent 1px);
+      background-size: 96px 96px;
+    }
+    .reveal-line {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-line.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-line { opacity: 1; transform: none; transition: none; }
+      #intro-overlay { display: none !important; }
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #08090B; }
+    ::-webkit-scrollbar-thumb { background: #2C303A; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF683D; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+
+  <!-- OPENING SEQUENCE OVERLAY -->
+  <div id="intro-overlay" class="fixed inset-0 z-50 bg-dark-surface flex flex-col items-center justify-center transition-opacity duration-surface-enter" aria-label="Opening introduction">
+    <div class="relative flex flex-col items-center gap-6">
+      <svg id="intro-svg" width="160" height="160" viewBox="0 0 160 160" class="overflow-visible" aria-hidden="true">
+        <circle cx="80" cy="80" r="2" fill="#FF683D"></circle>
+        <line x1="80" y1="80" x2="80" y2="20" stroke="#7995C6" stroke-width="1" stroke-dasharray="60" stroke-dashoffset="60" class="intro-line"></line>
+        <line x1="80" y1="80" x2="132" y2="110" stroke="#D7B982" stroke-width="1" stroke-dasharray="60" stroke-dashoffset="60" class="intro-line"></line>
+        <line x1="80" y1="80" x2="28" y2="110" stroke="#F2EFE8" stroke-width="1" stroke-dasharray="60" stroke-dashoffset="60" class="intro-line"></line>
+        <polygon points="80,20 132,110 28,110" fill="none" stroke="#2C303A" stroke-width="1"></polygon>
+        <text x="80" y="88" text-anchor="middle" fill="#F7F7F4" font-family="Instrument Serif, serif" font-size="32" letter-spacing="4">YK</text>
+      </svg>
+      <div class="flex items-center gap-4">
+        <div class="w-40 h-px bg-dark-outline-variant overflow-hidden">
+          <div id="intro-bar" class="h-full bg-dark-primary w-0 transition-all duration-300"></div>
+        </div>
+        <span id="intro-pct" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">00%</span>
+      </div>
+      <button id="skip-intro-btn" type="button" class="font-label text-label-sm uppercase text-dark-on-surface-variant hover:text-dark-primary transition-colors px-3 py-1.5 border border-dark-outline-variant rounded-sm">
+        Skip Intro
+      </button>
+    </div>
+  </div>
+
+  <!-- FLOATING MINIMAL NAVIGATION -->
+  <header id="main-nav" class="fixed top-0 inset-x-0 z-40 transition-colors duration-state-change border-b border-transparent">
+    <div class="max-w-[1360px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex items-center gap-3 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
+        <span class="w-8 h-8 rounded-sm bg-dark-surface-container border border-dark-outline flex items-center justify-center font-headline text-title-lg text-dark-on-surface-bright group-hover:border-dark-primary transition-colors">YK</span>
+        <span class="font-label text-label-lg uppercase text-dark-on-surface-bright tracking-wider">YASHWANT KUMAR</span>
+      </a>
+
+      <div class="hidden xl:flex items-center gap-2 px-3 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline-variant" role="status">
+        <span class="w-1.5 h-1.5 rounded-full bg-dark-primary" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-on-surface-variant">INCOMING TECHNOLOGY CONSULTING INTERN · EY</span>
+      </div>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-5">
+        <a href="#about" class="nav-link font-label text-label-sm uppercase text-dark-on-surface-variant hover:text-dark-on-surface-bright transition-colors">About</a>
+        <a href="#operations" class="nav-link font-label text-label-sm uppercase text-dark-on-surface-variant hover:text-dark-on-surface-bright transition-colors">Journey</a>
+        <a href="#experience" class="nav-link font-label text-label-sm uppercase text-dark-on-surface-variant hover:text-dark-on-surface-bright transition-colors">Experience</a>
+        <a href="#projects" class="nav-link font-label text-label-sm uppercase text-dark-on-surface-variant hover:text-dark-on-surface-bright transition-colors">Projects</a>
+        <a href="#capabilities" class="nav-link font-label text-label-sm uppercase text-dark-on-surface-variant hover:text-dark-on-surface-bright transition-colors">Capabilities</a>
+        <a href="#contact" class="nav-link font-label text-label-sm uppercase text-dark-primary hover:text-dark-on-surface-bright transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="min-h-screen">
+
+    <!-- PART III: HERO — THE FIRST IMPRESSION -->
+    <section id="hero" class="relative min-h-screen arch-grid flex items-center pt-20 pb-16 overflow-hidden border-b border-dark-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg w-full grid grid-cols-12 gap-8 items-center relative z-10">
+        <!-- Left Asymmetric Editorial Column -->
+        <div class="col-span-7 flex flex-col gap-6 relative z-20">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-label text-label-sm uppercase text-dark-primary">00 — THE EVOLUTION OF A BUILDER</span>
+            <span class="text-dark-outline" aria-hidden="true">/</span>
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">IIM ROHTAK · PGP 2026–28</span>
+          </div>
+
+          <h1 class="font-display text-display-xl text-dark-on-surface-bright text-balance">
+            BUILT BY CODE. SHAPED BY CURIOSITY. DRIVEN BY POSSIBILITY.
+          </h1>
+
+          <div class="flex flex-col gap-2 border-l border-dark-primary pl-5">
+            <p class="font-title text-title-lg text-dark-on-surface-bright tracking-wide">YASHWANT KUMAR</p>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              Computer Science Graduate · MBA Candidate · IIM Rohtak<br>
+              Incoming Technology Consulting Intern · EY
+            </p>
+          </div>
+
+          <p class="font-body text-body-lg text-dark-on-surface max-w-prose text-pretty">
+            Exploring the intersection of technology, business and human problem-solving.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <!-- COMPONENT: button-primary -->
+            <a href="#about" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-lg uppercase tracking-wider transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-lg">Explore the Journey</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">south_east</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <button id="open-resume-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-dark-surface-container-low text-dark-on-surface border border-dark-outline font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:border-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-on-surface">
+              <span data-design-text-token="label-lg">Download Resume</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">description</span>
+            </button>
+          </div>
+
+          <!-- Floating Annotations -->
+          <div class="pt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span class="font-label text-label-sm text-dark-secondary">SYSTEMS.</span>
+            <span class="font-label text-label-sm text-dark-tertiary">STRATEGY.</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">ENGINEERING.</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">EXECUTION.</span>
+            <span class="font-label text-label-sm text-dark-tertiary">PEOPLE.</span>
+            <span class="font-label text-label-sm text-dark-primary">TRANSFORMATION.</span>
+          </div>
+        </div>
+
+        <!-- Right 3D Signature Object Column -->
+        <div class="col-span-5 relative h-[580px] -ml-12 flex items-center justify-center">
+          <div id="hero-3d-container" class="w-full h-full relative rounded-md">
+            <canvas id="signature-3d-canvas" class="w-full h-full block"></canvas>
+            <!-- Fallback / Overlay Telemetry -->
+            <div class="pointer-events-none absolute bottom-4 right-4 flex flex-col items-end gap-1 bg-dark-surface-container-low px-3 py-2 border border-dark-outline-variant rounded-sm">
+              <span class="font-label text-label-sm text-dark-on-surface-bright">THREE SYSTEMS. ONE INTERSECTION.</span>
+              <span id="scene-state-label" class="font-label text-label-sm text-dark-secondary">MODE: ARCHITECTURAL MATRIX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Restrained Scroll Indicator -->
+      <a href="#about" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-dark-on-surface-variant hover:text-dark-primary transition-colors">
+        <span class="font-label text-label-sm uppercase">Scroll to evolve</span>
+        <span class="w-px h-6 bg-dark-outline"></span>
+      </a>
+    </section>
+
+    <!-- PART IV: ABOUT — WHY THE INTERSECTION EXISTS -->
+    <section id="about" class="py-section border-b border-dark-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg grid grid-cols-12 gap-12 items-start">
+        <!-- Left Narrative -->
+        <div class="col-span-6 flex flex-col gap-6">
+          <span class="font-label text-label-sm uppercase text-dark-primary">01 — WHY THE INTERSECTION EXISTS</span>
+          <h2 class="font-display text-display-lg text-dark-on-surface-bright text-balance">
+            I DIDN&#39;T MOVE AWAY FROM TECHNOLOGY. I STARTED LOOKING AT IT DIFFERENTLY.
+          </h2>
+          <div class="flex flex-col gap-4 text-body-lg text-dark-on-surface max-w-prose text-pretty">
+            <p class="reveal-line">My journey began with Computer Science and Engineering, where I developed an interest in understanding systems and building applications.</p>
+            <p class="reveal-line">Working on software products introduced me to much more than programming. I began understanding requirements, collaborating with stakeholders, making architectural decisions and translating ideas into working solutions.</p>
+            <p class="reveal-line">Over time, my curiosity expanded beyond the technical implementation of things.</p>
+            <p class="reveal-line">At IIM Rohtak, I am exploring how organizations operate, how decisions are made, how people collaborate and how technology creates value in business.</p>
+            <p class="reveal-line">My involvement in placement operations has given me exposure to complex stakeholder coordination and large-scale execution.</p>
+            <p class="reveal-line">Today, I see myself at an interesting intersection: the engineering mindset of understanding how things work, and the management perspective of understanding why they matter. Technology consulting is an opportunity to bring these perspectives together.</p>
+          </div>
+
+          <blockquote class="mt-4 p-6 bg-dark-surface-container-low border-l-2 border-dark-tertiary rounded-r-sm">
+            <p class="font-headline text-headline-md text-dark-on-surface-bright">
+              &#34;THE BEST SOLUTIONS DON&#39;T JUST WORK. THEY MAKE SENSE.&#34;
+            </p>
+          </blockquote>
+        </div>
+
+        <!-- Right Interactive Visual Transformation: Software Architecture -> Organizational System -->
+        <div class="col-span-6 sticky top-24 bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-6 flex flex-col gap-6">
+          <div class="flex items-center justify-between gap-4 border-b border-dark-outline-variant pb-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm uppercase text-dark-secondary">SYSTEM EVOLUTION SIMULATOR</span>
+              <span id="lens-title" class="font-title text-title-lg text-dark-on-surface-bright">01 — The Engineer</span>
+            </div>
+            <div class="flex items-center gap-2" role="tablist" aria-label="Evolution stages">
+              <button type="button" data-lens="engineer" class="lens-tab px-3 py-1.5 rounded-sm font-label text-label-sm uppercase bg-dark-secondary text-dark-on-secondary">01 Engineer</button>
+              <button type="button" data-lens="operator" class="lens-tab px-3 py-1.5 rounded-sm font-label text-label-sm uppercase bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline">02 Operator</button>
+              <button type="button" data-lens="consultant" class="lens-tab px-3 py-1.5 rounded-sm font-label text-label-sm uppercase bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline">03 Consultant</button>
+            </div>
+          </div>
+
+          <div class="relative h-[380px] bg-dark-surface border border-dark-outline-variant rounded-sm overflow-hidden flex items-center justify-center">
+            <svg id="evolution-svg" viewBox="0 0 520 340" class="w-full h-full" aria-label="Visual transformation from software architecture to organizational system">
+              <!-- Connection Lines -->
+              <g id="evo-links" stroke="#2C303A" stroke-width="1.5">
+                <line x1="120" y1="90" x2="260" y2="170"></line>
+                <line x1="400" y1="90" x2="260" y2="170"></line>
+                <line x1="120" y1="250" x2="260" y2="170"></line>
+                <line x1="400" y1="250" x2="260" y2="170"></line>
+                <line x1="120" y1="90" x2="400" y2="90" stroke-dasharray="4 4"></line>
+                <line x1="120" y1="250" x2="400" y2="250" stroke-dasharray="4 4"></line>
+              </g>
+              <!-- Center Hub -->
+              <g id="evo-hub">
+                <circle cx="260" cy="170" r="46" fill="#111318" stroke="#FF683D" stroke-width="1.5"></circle>
+                <text id="evo-hub-label" x="260" y="166" text-anchor="middle" fill="#F7F7F4" font-family="JetBrains Mono, monospace" font-size="11">CORE RUNTIME</text>
+                <text id="evo-hub-sub" x="260" y="184" text-anchor="middle" fill="#9699A2" font-family="Manrope, sans-serif" font-size="10">Systems &amp; APIs</text>
+              </g>
+              <!-- 4 Surrounding Nodes -->
+              <g id="evo-n1">
+                <rect x="50" y="62" width="140" height="54" rx="4" fill="#1B1D22" stroke="#7995C6" stroke-width="1"></rect>
+                <text id="evo-n1-title" x="120" y="85" text-anchor="middle" fill="#F2EFE8" font-family="JetBrains Mono, monospace" font-size="11">CLIENT / UI</text>
+                <text id="evo-n1-sub" x="120" y="102" text-anchor="middle" fill="#9699A2" font-family="Manrope, sans-serif" font-size="10">Flutter &amp; Interfaces</text>
+              </g>
+              <g id="evo-n2">
+                <rect x="330" y="62" width="140" height="54" rx="4" fill="#1B1D22" stroke="#7995C6" stroke-width="1"></rect>
+                <text id="evo-n2-title" x="400" y="85" text-anchor="middle" fill="#F2EFE8" font-family="JetBrains Mono, monospace" font-size="11">DATA LAYER</text>
+                <text id="evo-n2-sub" x="400" y="102" text-anchor="middle" fill="#9699A2" font-family="Manrope, sans-serif" font-size="10">SQL &amp; Ledger</text>
+              </g>
+              <g id="evo-n3">
+                <rect x="50" y="222" width="140" height="54" rx="4" fill="#1B1D22" stroke="#7995C6" stroke-width="1"></rect>
+                <text id="evo-n3-title" x="120" y="245" text-anchor="middle" fill="#F2EFE8" font-family="JetBrains Mono, monospace" font-size="11">SMART LOGIC</text>
+                <text id="evo-n3-sub" x="120" y="262" text-anchor="middle" fill="#9699A2" font-family="Manrope, sans-serif" font-size="10">Contracts &amp; Rules</text>
+              </g>
+              <g id="evo-n4">
+                <rect x="330" y="222" width="140" height="54" rx="4" fill="#1B1D22" stroke="#7995C6" stroke-width="1"></rect>
+                <text id="evo-n4-title" x="400" y="245" text-anchor="middle" fill="#F2EFE8" font-family="JetBrains Mono, monospace" font-size="11">ACCESS CONTROL</text>
+                <text id="evo-n4-sub" x="400" y="262" text-anchor="middle" fill="#9699A2" font-family="Manrope, sans-serif" font-size="10">Security &amp; Integrity</text>
+              </g>
+            </svg>
+          </div>
+
+          <p id="lens-caption" class="font-body text-body-md text-dark-on-surface-variant">
+            A foundation in Computer Science and Engineering: software architecture, databases, REST APIs, and technical problem-solving.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART V: PLACEMENT OPERATIONS — THE ORGANIZATIONAL SCALE -->
+    <section id="operations" class="py-section bg-dark-surface-container-low border-b border-dark-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg flex flex-col gap-12">
+        <div class="grid grid-cols-12 gap-8 items-end">
+          <div class="col-span-7 flex flex-col gap-4">
+            <span class="font-label text-label-sm uppercase text-dark-tertiary">02 — THE ORGANIZATIONAL ENGINE</span>
+            <h2 class="font-display text-display-lg text-dark-on-surface-bright text-balance">
+              PLACEMENT OPERATIONS AT SCALE.
+            </h2>
+            <p class="font-label text-label-lg text-dark-on-surface-bright">
+              PLACEMENT COORDINATOR, PLACEMENT COMMITTEE, IIM ROHTAK · 2026–27
+            </p>
+          </div>
+          <div class="col-span-5 flex flex-col gap-3">
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              Working at the intersection of students, recruiters and institutional operations has given me a different perspective on execution. It involves understanding multiple stakeholders, coordinating moving parts, maintaining communication and ensuring that complex processes move forward.
+            </p>
+            <p class="font-label text-label-sm uppercase text-dark-tertiary">
+              + CORE TEAM MEMBER · SPEARHEADED SPONSORSHIP ACQUISITION
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Organizational Engine -->
+        <div class="grid grid-cols-12 gap-8 items-stretch">
+          <!-- Left: 4 Interactive Metrics -->
+          <div class="col-span-5 grid grid-cols-2 gap-4">
+            <button type="button" data-cluster="recruiters" class="ops-metric-btn text-left p-6 rounded-md bg-dark-surface border border-dark-primary flex flex-col justify-between gap-4 transition-colors">
+              <span class="font-label text-label-sm uppercase text-dark-primary">RECRUITERS</span>
+              <div>
+                <div class="font-display text-display-lg text-dark-on-surface-bright tabular-nums">210+</div>
+                <div class="font-label text-label-sm uppercase text-dark-on-surface-variant mt-1">Recruiter Engagements</div>
+              </div>
+            </button>
+
+            <button type="button" data-cluster="students" class="ops-metric-btn text-left p-6 rounded-md bg-dark-surface border border-dark-outline-variant hover:border-dark-outline flex flex-col justify-between gap-4 transition-colors">
+              <span class="font-label text-label-sm uppercase text-dark-secondary">STUDENTS</span>
+              <div>
+                <div class="font-display text-display-lg text-dark-on-surface-bright tabular-nums">630+</div>
+                <div class="font-label text-label-sm uppercase text-dark-on-surface-variant mt-1">Students Coordinated</div>
+              </div>
+            </button>
+
+            <button type="button" data-cluster="drives" class="ops-metric-btn text-left p-6 rounded-md bg-dark-surface border border-dark-outline-variant hover:border-dark-outline flex flex-col justify-between gap-4 transition-colors">
+              <span class="font-label text-label-sm uppercase text-dark-tertiary">PLACEMENT OPERATIONS</span>
+              <div>
+                <div class="font-display text-display-lg text-dark-on-surface-bright tabular-nums">100+</div>
+                <div class="font-label text-label-sm uppercase text-dark-on-surface-variant mt-1">Recruitment Drives</div>
+              </div>
+            </button>
+
+            <button type="button" data-cluster="corporate" class="ops-metric-btn text-left p-6 rounded-md bg-dark-surface border border-dark-outline-variant hover:border-dark-outline flex flex-col justify-between gap-4 transition-colors">
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-bright">CORPORATE RELATIONSHIPS</span>
+              <div>
+                <div class="font-display text-display-lg text-dark-on-surface-bright tabular-nums">50+</div>
+                <div class="font-label text-label-sm uppercase text-dark-on-surface-variant mt-1">Corporate Visits</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Right: Interactive Organizational Network Canvas -->
+          <div class="col-span-7 bg-dark-surface border border-dark-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">INTERACTIVE STAKEHOLDER NETWORK</span>
+              <span id="ops-active-label" class="font-label text-label-sm uppercase text-dark-primary">HIGHLIGHT: RECRUITER ENGAGEMENTS (210+)</span>
+            </div>
+            <div class="relative h-[320px] w-full">
+              <canvas id="ops-network-canvas" class="w-full h-full block"></canvas>
+            </div>
+            <p id="ops-cluster-desc" class="font-body text-body-md text-dark-on-surface-variant">
+              Coordinating outreach, scheduling, and institutional alignment across 210+ recruiter engagements while maintaining communication between corporate teams and campus operations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART VI: PROFESSIONAL EXPERIENCE -->
+    <section id="experience" class="py-section border-b border-dark-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg flex flex-col gap-16">
+        <div class="flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase text-dark-secondary">03 — THE ENGINEERING FOUNDATION</span>
+          <h2 class="font-display text-display-lg text-dark-on-surface-bright">PROFESSIONAL EXPERIENCE.</h2>
+        </div>
+
+        <!-- Case Study 1: Dignity of Noble -->
+        <article class="grid grid-cols-12 gap-8 items-start p-8 rounded-md bg-dark-surface-container-low border border-dark-outline-variant">
+          <div class="col-span-5 flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm uppercase text-dark-secondary">APRIL 2025 – SEPTEMBER 2025</span>
+              <span class="px-2.5 py-0.5 rounded-sm bg-dark-surface-container border border-dark-outline font-label text-label-sm uppercase text-dark-on-surface">FLUTTER</span>
+            </div>
+            <div>
+              <h3 class="font-display text-headline-lg text-dark-on-surface-bright">DIGNITY OF NOBLE</h3>
+              <p class="font-title text-title-lg text-dark-secondary">Flutter Developer Intern</p>
+            </div>
+            <p class="font-body text-body-md text-dark-on-surface text-pretty">
+              Worked on the end-to-end development and maintenance of a Flutter application, translating requirements into functional application modules.
+            </p>
+            <ul class="flex flex-col gap-2.5 border-t border-dark-outline-variant pt-4 font-body text-body-md text-dark-on-surface-variant">
+              <li class="flex items-start gap-2"><span class="text-dark-secondary font-label">—</span><span>Owned end-to-end development and maintenance.</span></li>
+              <li class="flex items-start gap-2"><span class="text-dark-secondary font-label">—</span><span>Developed scalable Flutter modules.</span></li>
+              <li class="flex items-start gap-2"><span class="text-dark-secondary font-label">—</span><span>Integrated REST APIs.</span></li>
+              <li class="flex items-start gap-2"><span class="text-dark-secondary font-label">—</span><span>Performed debugging, testing and quality assurance.</span></li>
+              <li class="flex items-start gap-2"><span class="text-dark-secondary font-label">—</span><span>Collaborated with stakeholders to translate business requirements into technical solutions.</span></li>
+            </ul>
+          </div>
+
+          <!-- Interactive Architecture Flow -->
+          <div class="col-span-7 bg-dark-surface border border-dark-outline-variant rounded-md p-6 flex flex-col gap-6">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">ILLUSTRATIVE APPLICATION ARCHITECTURE</span>
+              <span class="font-label text-label-sm text-dark-secondary">CLICK STAGE TO INSPECT</span>
+            </div>
+            <div class="grid grid-cols-4 gap-3">
+              <button type="button" data-dignity="ui" class="dignity-btn p-4 rounded-sm bg-dark-surface-container border border-dark-secondary text-left flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-secondary">01</span>
+                <span class="font-label text-label-sm uppercase text-dark-on-surface-bright">User Interface</span>
+              </button>
+              <button type="button" data-dignity="modules" class="dignity-btn p-4 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-outline text-left flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">02</span>
+                <span class="font-label text-label-sm uppercase text-dark-on-surface-bright">Flutter Modules</span>
+              </button>
+              <button type="button" data-dignity="apis" class="dignity-btn p-4 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-outline text-left flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">03</span>
+                <span class="font-label text-label-sm uppercase text-dark-on-surface-bright">REST APIs</span>
+              </button>
+              <button type="button" data-dignity="backend" class="dignity-btn p-4 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-outline text-left flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">04</span>
+                <span class="font-label text-label-sm uppercase text-dark-on-surface-bright">Backend Services</span>
+              </button>
+            </div>
+            <div id="dignity-detail" class="p-5 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant flex items-center justify-between gap-6">
+              <div class="flex flex-col gap-2">
+                <span id="dignity-stage-tag" class="font-label text-label-sm uppercase text-dark-secondary">STAGE 01 · USER INTERFACE</span>
+                <p id="dignity-stage-text" class="font-body text-body-md text-dark-on-surface">
+                  Responsive mobile views built in Flutter, translating stakeholder workflows into clean, accessible screens with consistent state feedback.
+                </p>
+              </div>
+              <!-- Illustrative Mobile Frame -->
+              <div class="w-36 shrink-0 rounded-md border border-dark-outline bg-dark-surface p-3 flex flex-col gap-2" aria-label="Illustrative mobile architecture preview">
+                <div class="w-10 h-1 bg-dark-outline rounded-full mx-auto"></div>
+                <div class="h-3 w-20 bg-dark-secondary/40 rounded-sm"></div>
+                <div class="h-10 w-full bg-dark-surface-container rounded-sm border border-dark-outline-variant"></div>
+                <div class="h-10 w-full bg-dark-surface-container rounded-sm border border-dark-outline-variant"></div>
+                <div class="h-5 w-full bg-dark-secondary rounded-sm"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 2: CodeClouds IT Solutions -->
+        <article class="grid grid-cols-12 gap-8 items-start p-8 rounded-md bg-dark-surface-container-low border border-dark-outline-variant">
+          <div class="col-span-5 flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm uppercase text-dark-primary">AUGUST 2024 – FEBRUARY 2025</span>
+              <span class="px-2.5 py-0.5 rounded-sm bg-dark-surface-container border border-dark-outline font-label text-label-sm uppercase text-dark-tertiary">PERFORMANCE EXTENSION</span>
+            </div>
+            <div>
+              <h3 class="font-display text-headline-lg text-dark-on-surface-bright">CODECLOUDS IT SOLUTIONS</h3>
+              <p class="font-title text-title-lg text-dark-primary">Application Development Intern</p>
+            </div>
+            <p class="font-body text-body-md text-dark-on-surface text-pretty">
+              Worked across application development, interface design and architectural implementation within cross-functional Agile teams.
+            </p>
+            <ul class="flex flex-col gap-2.5 border-t border-dark-outline-variant pt-4 font-body text-body-md text-dark-on-surface-variant">
+              <li class="flex items-start gap-2"><span class="text-dark-primary font-label">—</span><span>Received a performance-based internship extension.</span></li>
+              <li class="flex items-start gap-2"><span class="text-dark-primary font-label">—</span><span>Collaborated using Scrum and Kanban.</span></li>
+              <li class="flex items-start gap-2"><span class="text-dark-primary font-label">—</span><span>Spearheaded UI/UX design and implementation of an in-house Visitor Management System.</span></li>
+              <li class="flex items-start gap-2"><span class="text-dark-primary font-label">—</span><span>Applied clean architecture principles.</span></li>
+            </ul>
+          </div>
+
+          <!-- Interactive Visitor Management System Prototype -->
+          <div class="col-span-7 bg-dark-surface border border-dark-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-4 border-b border-dark-outline-variant pb-4">
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">INTERACTIVE PROTOTYPE · VISITOR MANAGEMENT SYSTEM</span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-vms="register" class="vms-tab px-3 py-1 rounded-sm font-label text-label-sm uppercase bg-dark-primary text-dark-on-primary">Registration</button>
+                <button type="button" data-vms="workflow" class="vms-tab px-3 py-1 rounded-sm font-label text-label-sm uppercase bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline">Workflow</button>
+                <button type="button" data-vms="arch" class="vms-tab px-3 py-1 rounded-sm font-label text-label-sm uppercase bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline">Clean Arch</button>
+              </div>
+            </div>
+
+            <div id="vms-panel-register" class="vms-panel grid grid-cols-2 gap-4">
+              <div class="p-4 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-3">
+                <span class="font-label text-label-sm uppercase text-dark-primary">VISITOR CHECK-IN SIMULATION</span>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">Visitor Name</span>
+                  <input id="vms-name-input" type="text" value="Aarav Mehta" class="bg-dark-surface border border-dark-outline rounded-sm px-3 py-2 text-body-md text-dark-on-surface-bright focus:border-dark-primary focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">Purpose / Host</span>
+                  <input id="vms-host-input" type="text" value="Engineering Review · Floor 4" class="bg-dark-surface border border-dark-outline rounded-sm px-3 py-2 text-body-md text-dark-on-surface-bright focus:border-dark-primary focus:ring-0">
+                </label>
+                <button id="vms-checkin-btn" type="button" class="mt-1 px-4 py-2 rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm uppercase">Simulate Check-In</button>
+              </div>
+              <div class="p-4 rounded-sm bg-dark-surface-container border border-dark-outline-variant flex flex-col justify-between">
+                <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">GENERATED PASS STATE</span>
+                <div class="flex flex-col gap-2 my-auto py-4">
+                  <div id="vms-badge-name" class="font-title text-title-lg text-dark-on-surface-bright">Aarav Mehta</div>
+                  <div id="vms-badge-host" class="font-body text-body-md text-dark-on-surface-variant">Engineering Review · Floor 4</div>
+                  <div id="vms-badge-status" class="inline-flex w-fit items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-dark-surface text-dark-tertiary border border-dark-outline font-label text-label-sm uppercase">READY FOR CHECK-IN</div>
+                </div>
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Illustrative UI/UX flow demonstration</span>
+              </div>
+            </div>
+
+            <div id="vms-panel-workflow" class="vms-panel hidden grid grid-cols-3 gap-3">
+              <div class="p-4 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-2">
+                <span class="font-label text-label-sm text-dark-primary">01 · ENTRY</span>
+                <p class="font-body text-body-md text-dark-on-surface">Digital visitor registration &amp; host selection.</p>
+              </div>
+              <div class="p-4 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-2">
+                <span class="font-label text-label-sm text-dark-primary">02 · VERIFICATION</span>
+                <p class="font-body text-body-md text-dark-on-surface">Host notification &amp; entry approval state.</p>
+              </div>
+              <div class="p-4 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-2">
+                <span class="font-label text-label-sm text-dark-primary">03 · LOGGING</span>
+                <p class="font-body text-body-md text-dark-on-surface">Check-out timestamp &amp; structured audit log.</p>
+              </div>
+            </div>
+
+            <div id="vms-panel-arch" class="vms-panel hidden grid grid-cols-3 gap-3">
+              <div class="p-4 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-2">
+                <span class="font-label text-label-sm text-dark-secondary">PRESENTATION</span>
+                <p class="font-body text-body-md text-dark-on-surface">Modular UI components decoupled from business logic.</p>
+              </div>
+              <div class="p-4 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-2">
+                <span class="font-label text-label-sm text-dark-secondary">DOMAIN</span>
+                <p class="font-body text-body-md text-dark-on-surface">Pure visitor entities and validation use-cases.</p>
+              </div>
+              <div class="p-4 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-2">
+                <span class="font-label text-label-sm text-dark-secondary">DATA</span>
+                <p class="font-body text-body-md text-dark-on-surface">Repository abstractions delivered via Scrum/Kanban sprints.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PART VII: PROJECTS — THE BUILDER'S LAB -->
+    <section id="projects" class="py-section bg-dark-surface-container-low border-b border-dark-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg flex flex-col gap-16">
+        <div class="flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase text-dark-secondary">04 — THE BUILDER&#39;S LAB</span>
+          <h2 class="font-display text-display-lg text-dark-on-surface-bright">TECHNICAL ARCHITECTURE &amp; CODE.</h2>
+        </div>
+
+        <!-- Flagship Project: Blockchain-Based Healthcare Record Management -->
+        <div class="p-8 rounded-md bg-dark-surface border border-dark-outline-variant grid grid-cols-12 gap-8 items-start">
+          <div class="col-span-5 flex flex-col gap-5">
+            <div class="flex items-center gap-3">
+              <span class="px-2.5 py-0.5 rounded-sm bg-dark-surface-container border border-dark-secondary font-label text-label-sm uppercase text-dark-secondary">FLAGSHIP PROJECT · 2025</span>
+            </div>
+            <h3 class="font-display text-headline-lg text-dark-on-surface-bright text-balance">
+              BLOCKCHAIN-BASED HEALTHCARE RECORD MANAGEMENT
+            </h3>
+            <p class="font-label text-label-sm uppercase text-dark-on-surface-variant">
+              GOVERNMENT COLLEGE OF ENGINEERING AND CERAMIC TECHNOLOGY
+            </p>
+            <ul class="flex flex-col gap-2.5 font-body text-body-md text-dark-on-surface">
+              <li class="flex items-start gap-2"><span class="text-dark-secondary">—</span><span>Designed a blockchain-based healthcare record management system.</span></li>
+              <li class="flex items-start gap-2"><span class="text-dark-secondary">—</span><span>Engineered smart contracts for electronic health record management.</span></li>
+              <li class="flex items-start gap-2"><span class="text-dark-secondary">—</span><span>Used permission-based blockchain architecture for privacy and integrity.</span></li>
+              <li class="flex items-start gap-2"><span class="text-dark-secondary">—</span><span>Enabled secure healthcare records for a federated learning system.</span></li>
+            </ul>
+
+            <!-- Interactive Component Spec Box -->
+            <div id="arch-spec-box" class="mt-2 p-5 rounded-sm bg-dark-surface-container-low border border-dark-secondary flex flex-col gap-3">
+              <span id="arch-spec-title" class="font-label text-label-lg uppercase text-dark-secondary">SMART CONTRACTS</span>
+              <div class="flex flex-col gap-2 font-body text-body-md text-dark-on-surface">
+                <p><strong class="text-dark-on-surface-bright">Role:</strong> <span id="arch-spec-what">Programmatic rules governing electronic health record creation, updates, and consent verification.</span></p>
+                <p><strong class="text-dark-on-surface-bright">Why required:</strong> <span id="arch-spec-why">Eliminates single-point tampering and enforces deterministic auditability across institutions.</span></p>
+                <p><strong class="text-dark-on-surface-bright">Interaction:</strong> <span id="arch-spec-how">Receives validated requests from Access Control and commits immutable state transitions to the Permissioned Blockchain.</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Architecture Diagram -->
+          <div class="col-span-7 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">INTERACTIVE ARCHITECTURE EXHIBITION (CLICK ANY LAYER)</span>
+            </div>
+            <div class="grid grid-cols-12 gap-4 items-center">
+              <!-- Main 6-Layer Vertical Stack -->
+              <div class="col-span-8 flex flex-col gap-2">
+                <button type="button" data-arch="user" class="arch-node p-3.5 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-secondary text-left flex items-center justify-between">
+                  <span class="font-label text-label-lg uppercase text-dark-on-surface-bright">01. Authorized User</span>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">Clinician / Patient</span>
+                </button>
+                <div class="flex justify-center text-dark-on-surface-variant font-label text-label-sm">↓</div>
+                <button type="button" data-arch="app" class="arch-node p-3.5 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-secondary text-left flex items-center justify-between">
+                  <span class="font-label text-label-lg uppercase text-dark-on-surface-bright">02. Application Layer</span>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">EHR Interface</span>
+                </button>
+                <div class="flex justify-center text-dark-on-surface-variant font-label text-label-sm">↓</div>
+                <button type="button" data-arch="access" class="arch-node p-3.5 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-secondary text-left flex items-center justify-between">
+                  <span class="font-label text-label-lg uppercase text-dark-on-surface-bright">03. Access Control</span>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">Permission Gate</span>
+                </button>
+                <div class="flex justify-center text-dark-on-surface-variant font-label text-label-sm">↓</div>
+                <button type="button" data-arch="contracts" class="arch-node p-3.5 rounded-sm bg-dark-surface-container border border-dark-secondary text-left flex items-center justify-between">
+                  <span class="font-label text-label-lg uppercase text-dark-secondary">04. Smart Contracts</span>
+                  <span class="font-label text-label-sm text-dark-on-surface-bright">EHR Logic</span>
+                </button>
+                <div class="flex justify-center text-dark-on-surface-variant font-label text-label-sm">↓</div>
+                <button type="button" data-arch="blockchain" class="arch-node p-3.5 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-secondary text-left flex items-center justify-between">
+                  <span class="font-label text-label-lg uppercase text-dark-on-surface-bright">05. Permissioned Blockchain</span>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">Consensus Ledger</span>
+                </button>
+                <div class="flex justify-center text-dark-on-surface-variant font-label text-label-sm">↓</div>
+                <button type="button" data-arch="records" class="arch-node p-3.5 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-secondary text-left flex items-center justify-between">
+                  <span class="font-label text-label-lg uppercase text-dark-on-surface-bright">06. Healthcare Records</span>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">Encrypted EHRs</span>
+                </button>
+              </div>
+
+              <!-- Separate Federated Learning Connection -->
+              <div class="col-span-4 flex flex-col gap-3 pl-4 border-l border-dashed border-dark-outline">
+                <span class="font-label text-label-sm uppercase text-dark-tertiary">CONNECTED SYSTEM</span>
+                <button type="button" data-arch="federated" class="arch-node p-4 rounded-sm bg-dark-surface-container-low border border-dark-tertiary/60 hover:border-dark-tertiary text-left flex flex-col gap-2">
+                  <span class="font-label text-label-lg uppercase text-dark-tertiary">Federated Learning System</span>
+                  <span class="font-body text-body-md text-dark-on-surface-variant">Consumes verified, privacy-preserving healthcare records without centralizing raw patient data.</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GitHub Integration: Technical Archive -->
+        <div class="flex flex-col gap-6">
+          <div class="flex flex-wrap items-end justify-between gap-4 border-b border-dark-outline-variant pb-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm uppercase text-dark-secondary">GITHUB ARCHIVE · @NINJA2910</span>
+              <h3 class="font-headline text-headline-lg text-dark-on-surface-bright">REPOSITORY EXPLORER</h3>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" data-gh-filter="original" class="gh-filter-btn px-3 py-1.5 rounded-sm font-label text-label-sm uppercase bg-dark-secondary text-dark-on-secondary">Original Projects</button>
+              <button type="button" data-gh-filter="all" class="gh-filter-btn px-3 py-1.5 rounded-sm font-label text-label-sm uppercase bg-dark-surface border border-dark-outline text-dark-on-surface-variant">All Repositories</button>
+              <a href="https://github.com/niNja2910" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-sm border border-dark-outline font-label text-label-sm uppercase text-dark-on-surface-bright hover:border-dark-primary hover:text-dark-primary transition-colors">
+                EXPLORE THE GITHUB →
+              </a>
+            </div>
+          </div>
+
+          <div id="github-grid" class="grid grid-cols-3 gap-4">
+            <!-- Populated dynamically with verified cached data + live GitHub API refresh -->
+          </div>
+          <div class="flex items-center justify-between">
+            <span id="github-status" class="font-label text-label-sm text-dark-on-surface-variant">Showing verified repositories for github.com/niNja2910</span>
+            <button id="github-toggle-more" type="button" class="font-label text-label-sm uppercase text-dark-secondary hover:text-dark-on-surface-bright">Show All Repositories ↓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART VIII: CAPABILITIES — THE CAPABILITY MAP -->
+    <section id="capabilities" class="py-section border-b border-dark-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg flex flex-col gap-12">
+        <div class="flex items-end justify-between gap-6">
+          <div class="flex flex-col gap-3">
+            <span class="font-label text-label-sm uppercase text-dark-primary">05 — THE CAPABILITY MAP</span>
+            <h2 class="font-display text-display-lg text-dark-on-surface-bright">DIFFERENT DISCIPLINES. CONNECTED WAYS OF THINKING.</h2>
+          </div>
+          <p class="font-body text-body-md text-dark-on-surface-variant max-w-md text-right">
+            Hover or select any capability cluster to inspect its connected experiences and applied projects.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-8 items-center">
+          <!-- Interactive Constellation SVG -->
+          <div class="col-span-7 bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-6">
+            <svg viewBox="0 0 640 420" class="w-full h-auto" aria-label="Capability constellation centered on Problem-Solving">
+              <!-- Lines to Central Node -->
+              <line x1="170" y1="110" x2="320" y2="210" stroke="#7995C6" stroke-width="1.5" stroke-opacity="0.5"></line>
+              <line x1="470" y1="110" x2="320" y2="210" stroke="#7995C6" stroke-width="1.5" stroke-opacity="0.5"></line>
+              <line x1="170" y1="310" x2="320" y2="210" stroke="#D7B982" stroke-width="1.5" stroke-opacity="0.5"></line>
+              <line x1="470" y1="310" x2="320" y2="210" stroke="#FF683D" stroke-width="1.5" stroke-opacity="0.5"></line>
+
+              <!-- Central Hub -->
+              <g>
+                <circle cx="320" cy="210" r="56" fill="#08090B" stroke="#F2EFE8" stroke-width="1.5"></circle>
+                <text x="320" y="206" text-anchor="middle" fill="#F7F7F4" font-family="JetBrains Mono, monospace" font-size="11">PROBLEM-</text>
+                <text x="320" y="222" text-anchor="middle" fill="#F7F7F4" font-family="JetBrains Mono, monospace" font-size="11">SOLVING</text>
+              </g>
+
+              <!-- 4 Interactive Clusters -->
+              <g class="cap-node cursor-pointer" data-cap="engineering" tabindex="0" role="button" aria-label="Engineering capabilities">
+                <rect x="60" y="65" width="200" height="80" rx="4" fill="#111318" stroke="#7995C6" stroke-width="1.5"></rect>
+                <text x="160" y="96" text-anchor="middle" fill="#7995C6" font-family="JetBrains Mono, monospace" font-size="11">01 · ENGINEERING</text>
+                <text x="160" y="118" text-anchor="middle" fill="#F2EFE8" font-family="Manrope, sans-serif" font-size="12">Flutter · Python · REST APIs</text>
+              </g>
+
+              <g class="cap-node cursor-pointer" data-cap="analytics" tabindex="0" role="button" aria-label="Analytics and Systems capabilities">
+                <rect x="380" y="65" width="200" height="80" rx="4" fill="#111318" stroke="#7995C6" stroke-width="1.5"></rect>
+                <text x="480" y="96" text-anchor="middle" fill="#7995C6" font-family="JetBrains Mono, monospace" font-size="11">02 · ANALYTICS &amp; SYSTEMS</text>
+                <text x="480" y="118" text-anchor="middle" fill="#F2EFE8" font-family="Manrope, sans-serif" font-size="12">SQL · Excel · Data Modeling</text>
+              </g>
+
+              <g class="cap-node cursor-pointer" data-cap="business" tabindex="0" role="button" aria-label="Business and Strategy capabilities">
+                <rect x="60" y="275" width="200" height="80" rx="4" fill="#111318" stroke="#D7B982" stroke-width="1.5"></rect>
+                <text x="160" y="306" text-anchor="middle" fill="#D7B982" font-family="JetBrains Mono, monospace" font-size="11">03 · BUSINESS &amp; STRATEGY</text>
+                <text x="160" y="328" text-anchor="middle" fill="#F2EFE8" font-family="Manrope, sans-serif" font-size="12">Stakeholders · Strategy</text>
+              </g>
+
+              <g class="cap-node cursor-pointer" data-cap="leadership" tabindex="0" role="button" aria-label="Leadership and Execution capabilities">
+                <rect x="380" y="275" width="200" height="80" rx="4" fill="#111318" stroke="#FF683D" stroke-width="1.5"></rect>
+                <text x="480" y="306" text-anchor="middle" fill="#FF683D" font-family="JetBrains Mono, monospace" font-size="11">04 · LEADERSHIP &amp; EXECUTION</text>
+                <text x="480" y="328" text-anchor="middle" fill="#F2EFE8" font-family="Manrope, sans-serif" font-size="12">Placement Ops · Negotiation</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Capability Detail Drawer -->
+          <div class="col-span-5 p-8 rounded-md bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-6">
+            <span id="cap-tag" class="font-label text-label-sm uppercase text-dark-secondary">CLUSTER 01 · ENGINEERING</span>
+            <h3 id="cap-title" class="font-headline text-headline-lg text-dark-on-surface-bright">Engineering Foundations</h3>
+            <div id="cap-pills" class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-sm bg-dark-surface border border-dark-outline font-label text-label-sm text-dark-on-surface">Flutter</span>
+              <span class="px-3 py-1 rounded-sm bg-dark-surface border border-dark-outline font-label text-label-sm text-dark-on-surface">Dart</span>
+              <span class="px-3 py-1 rounded-sm bg-dark-surface border border-dark-outline font-label text-label-sm text-dark-on-surface">Python</span>
+              <span class="px-3 py-1 rounded-sm bg-dark-surface border border-dark-outline font-label text-label-sm text-dark-on-surface">REST APIs</span>
+              <span class="px-3 py-1 rounded-sm bg-dark-surface border border-dark-outline font-label text-label-sm text-dark-on-surface">Software Architecture</span>
+              <span class="px-3 py-1 rounded-sm bg-dark-surface border border-dark-outline font-label text-label-sm text-dark-on-surface">Blockchain Fundamentals</span>
+            </div>
+            <div class="border-t border-dark-outline-variant pt-4 flex flex-col gap-2">
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">APPLIED IN</span>
+              <p id="cap-evidence" class="font-body text-body-md text-dark-on-surface">
+                Dignity of Noble (Flutter &amp; REST APIs), CodeClouds IT Solutions (Visitor Management System &amp; Clean Architecture), and Healthcare Blockchain System (2025).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART IX & X: EDUCATION & ACHIEVEMENTS -->
+    <section id="credentials" class="py-section bg-dark-surface-container-low border-b border-dark-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg grid grid-cols-12 gap-12">
+        <!-- Education Timeline -->
+        <div class="col-span-5 flex flex-col gap-8">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase text-dark-tertiary">06 — THE EDUCATIONAL JOURNEY</span>
+            <h2 class="font-display text-headline-lg text-dark-on-surface-bright">ACADEMIC FOUNDATION.</h2>
+          </div>
+
+          <div class="relative pl-6 border-l border-dark-outline flex flex-col gap-8">
+            <div class="relative">
+              <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-dark-primary"></span>
+              <span class="font-label text-label-sm uppercase text-dark-primary">2026–2028 · CURRENT CHAPTER</span>
+              <h3 class="font-title text-title-lg text-dark-on-surface-bright mt-1">IIM ROHTAK</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">MBA / PGP 2026–28</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-dark-secondary"></span>
+              <span class="font-label text-label-sm uppercase text-dark-secondary">2021–2025 · 90.80%</span>
+              <h3 class="font-title text-title-lg text-dark-on-surface-bright mt-1">GOVERNMENT COLLEGE OF ENGINEERING AND CERAMIC TECHNOLOGY, KOLKATA</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">B.Tech Computer Science and Engineering</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-dark-outline"></span>
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">2020–2021 · 91.17%</span>
+              <h3 class="font-title text-title-lg text-dark-on-surface-bright mt-1">HEM SHEELA MODEL SCHOOL, DURGAPUR</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Class XII, CBSE</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-dark-outline"></span>
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">2018–2019 · 91.50%</span>
+              <h3 class="font-title text-title-lg text-dark-on-surface-bright mt-1">BEACHWOOD SCHOOL, DURGAPUR</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Class X, ICSE</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proof Points / Achievements -->
+        <div class="col-span-7 flex flex-col gap-8">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase text-dark-tertiary">07 — PROOF POINTS</span>
+            <h2 class="font-display text-display-lg text-dark-on-surface-bright">NUMBERS THAT TELL PART OF THE STORY.</h2>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4">
+            <div class="p-6 rounded-sm bg-dark-surface border border-dark-outline-variant flex flex-col gap-1">
+              <span class="font-display text-display-lg text-dark-primary tabular-nums">98.69</span>
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">CAT 2025 Percentile</span>
+            </div>
+            <div class="p-6 rounded-sm bg-dark-surface border border-dark-outline-variant flex flex-col gap-1">
+              <span class="font-display text-display-lg text-dark-tertiary tabular-nums">99.66</span>
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">LRDI Percentile</span>
+            </div>
+            <div class="p-6 rounded-sm bg-dark-surface border border-dark-outline-variant flex flex-col gap-1">
+              <span class="font-display text-headline-lg text-dark-secondary tabular-nums">90.80%</span>
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">B.Tech CSE</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-4 rounded-sm bg-dark-surface border border-dark-outline-variant flex items-center justify-between gap-3">
+              <span class="font-title text-title-lg text-dark-on-surface-bright">2×</span>
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant text-right">NDA Written Exam Qualification</span>
+            </div>
+            <div class="p-4 rounded-sm bg-dark-surface border border-dark-outline-variant flex items-center justify-between gap-3">
+              <span class="font-title text-title-lg text-dark-tertiary">2ND PLACE</span>
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant text-right">Kashiyatra 2024 Debate, IIT BHU</span>
+            </div>
+            <div class="p-4 rounded-sm bg-dark-surface border border-dark-outline-variant flex items-center justify-between gap-3">
+              <span class="font-title text-title-lg text-dark-secondary">TOP 10%</span>
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant text-right">Product Matters 3.0, E-Cell IIT Guwahati</span>
+            </div>
+            <div class="p-4 rounded-sm bg-dark-surface border border-dark-outline-variant flex items-center justify-between gap-3">
+              <span class="font-title text-title-lg text-dark-on-surface-bright">FINALIST</span>
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant text-right">UHackathon 4.0 Meta, UPES</span>
+            </div>
+            <div class="p-4 rounded-sm bg-dark-surface border border-dark-outline-variant flex items-center justify-between gap-3">
+              <span class="font-title text-title-lg text-dark-on-surface-bright">FINALIST</span>
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant text-right">NEED Entrepreneurial Drive, UDGAM</span>
+            </div>
+            <div class="p-4 rounded-sm bg-dark-surface border border-dark-outline-variant flex items-center justify-between gap-3">
+              <span class="font-title text-title-lg text-dark-tertiary">TOPPER</span>
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant text-right">Matriculation Topper</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART XI: EY TECHNOLOGY CONSULTING — THE NEXT CHAPTER -->
+    <section id="next-chapter" class="py-section border-b border-dark-outline-variant relative overflow-hidden">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg grid grid-cols-12 gap-12 items-center">
+        <div class="col-span-7 flex flex-col gap-6">
+          <div class="inline-flex w-fit items-center gap-2 px-3 py-1 rounded-full bg-dark-surface-container border border-dark-tertiary">
+            <span class="w-1.5 h-1.5 rounded-full bg-dark-tertiary" aria-hidden="true"></span>
+            <span class="font-label text-label-sm uppercase text-dark-tertiary">INCOMING TECHNOLOGY CONSULTING INTERN · EY</span>
+          </div>
+          <h2 class="font-display text-display-xl text-dark-on-surface-bright text-balance">
+            THE NEXT CHAPTER: TURNING COMPLEXITY INTO CLARITY.
+          </h2>
+          <p class="font-body text-body-lg text-dark-on-surface max-w-prose text-pretty">
+            Preparing to explore how technology, business and people come together to create meaningful transformation.
+          </p>
+        </div>
+
+        <!-- Convergence Visual -->
+        <div class="col-span-5 p-8 rounded-md bg-dark-surface-container-low border border-dark-outline-variant flex flex-col items-center gap-4">
+          <svg viewBox="0 0 320 260" class="w-full max-w-[300px]" aria-label="Convergence of Engineering, Organization, and Strategy">
+            <circle cx="160" cy="95" r="56" fill="none" stroke="#7995C6" stroke-width="1.5"></circle>
+            <circle cx="118" cy="165" r="56" fill="none" stroke="#D7B982" stroke-width="1.5"></circle>
+            <circle cx="202" cy="165" r="56" fill="none" stroke="#FF683D" stroke-width="1.5"></circle>
+            <circle cx="160" cy="142" r="10" fill="#F7F7F4"></circle>
+            <text x="160" y="30" text-anchor="middle" fill="#7995C6" font-family="JetBrains Mono, monospace" font-size="10">ENGINEERING</text>
+            <text x="58" y="238" text-anchor="middle" fill="#D7B982" font-family="JetBrains Mono, monospace" font-size="10">PEOPLE &amp; OPS</text>
+            <text x="262" y="238" text-anchor="middle" fill="#FF683D" font-family="JetBrains Mono, monospace" font-size="10">STRATEGY</text>
+          </svg>
+          <span class="font-label text-label-sm uppercase text-dark-on-surface-variant text-center">CONVERGENCE OF THREE SYSTEMS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART XII: BEYOND THE JOB TITLE — THE HUMAN SIDE -->
+    <section id="human" class="py-section bg-dark-surface-container-low border-b border-dark-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg flex flex-col gap-10">
+        <div class="flex items-end justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase text-dark-primary">08 — BEYOND THE JOB TITLE</span>
+            <h2 class="font-display text-display-lg text-dark-on-surface-bright">THERE&#39;S MORE TO THE PERSON THAN THE POSITION.</h2>
+          </div>
+          <button id="cycle-human-btn" type="button" class="px-4 py-2 rounded-sm bg-dark-surface border border-dark-outline font-label text-label-sm uppercase text-dark-on-surface hover:border-dark-primary hover:text-dark-primary transition-colors">
+            Next Perspective →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4">
+          <div class="human-card p-6 rounded-sm bg-dark-surface border border-dark-primary">
+            <p class="font-headline text-headline-md text-dark-on-surface-bright">&#34;I like understanding how things work. Especially when they don&#39;t.&#34;</p>
+          </div>
+          <div class="human-card p-6 rounded-sm bg-dark-surface border border-dark-outline-variant">
+            <p class="font-headline text-headline-md text-dark-on-surface-variant">&#34;Curiosity is a pretty good career strategy.&#34;</p>
+          </div>
+          <div class="human-card p-6 rounded-sm bg-dark-surface border border-dark-outline-variant">
+            <p class="font-headline text-headline-md text-dark-on-surface-variant">&#34;Somewhere between a terminal and a boardroom.&#34;</p>
+          </div>
+          <div class="human-card p-6 rounded-sm bg-dark-surface border border-dark-outline-variant">
+            <p class="font-headline text-headline-md text-dark-on-surface-variant">&#34;Still a builder. Just thinking about bigger systems now.&#34;</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART XIII: CONTACT & FOOTER -->
+    <section id="contact" class="py-section">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg flex flex-col gap-12">
+        <div class="grid grid-cols-12 gap-8 items-end">
+          <div class="col-span-8 flex flex-col gap-4">
+            <span class="font-label text-label-sm uppercase text-dark-primary">09 — THE CLOSING EXPERIENCE</span>
+            <h2 class="font-display text-display-xl text-dark-on-surface-bright text-balance">
+              INTERESTING PROBLEMS. INTERESTING PEOPLE. LET&#39;S TALK.
+            </h2>
+            <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose">
+              If you&#39;re exploring something at the intersection of technology and business, I&#39;d love to connect.
+            </p>
+          </div>
+          <div class="col-span-4 flex justify-end">
+            <button id="copy-email-btn" type="button" class="px-6 py-4 rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-lg uppercase tracking-wider flex items-center gap-3 hover:-translate-y-0.5 transition-transform">
+              <span id="copy-email-label">Copy Email Address</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4 border-t border-dark-outline-variant pt-8">
+          <a href="https://github.com/niNja2910" target="_blank" rel="noopener noreferrer" class="p-5 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary flex items-center justify-between transition-colors">
+            <span class="font-label text-label-lg uppercase text-dark-on-surface-bright">GitHub</span>
+            <span class="material-symbols-outlined text-body-lg text-dark-on-surface-variant" aria-hidden="true">arrow_outward</span>
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="p-5 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary flex items-center justify-between transition-colors">
+            <span class="font-label text-label-lg uppercase text-dark-on-surface-bright">LinkedIn</span>
+            <span class="material-symbols-outlined text-body-lg text-dark-on-surface-variant" aria-hidden="true">arrow_outward</span>
+          </a>
+          <a href="mailto:yashwantkumar.connect@gmail.com" class="p-5 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary flex items-center justify-between transition-colors">
+            <span class="font-label text-label-lg uppercase text-dark-on-surface-bright">Direct Email</span>
+            <span class="material-symbols-outlined text-body-lg text-dark-on-surface-variant" aria-hidden="true">mail</span>
+          </a>
+          <button id="footer-resume-btn" type="button" class="p-5 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary flex items-center justify-between transition-colors text-left">
+            <span class="font-label text-label-lg uppercase text-dark-on-surface-bright">Resume Summary</span>
+            <span class="material-symbols-outlined text-body-lg text-dark-on-surface-variant" aria-hidden="true">description</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- REFINED FOOTER -->
+  <footer class="border-t border-dark-outline-variant bg-dark-surface-container-low py-10">
+    <div class="max-w-[1360px] mx-auto px-gutter-lg flex items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <span id="yk-footer-monogram" class="w-10 h-10 rounded-sm bg-dark-surface border border-dark-outline flex items-center justify-center font-headline text-headline-md text-dark-primary cursor-pointer transition-transform hover:rotate-6">YK</span>
+        <div class="flex flex-col">
+          <span class="font-label text-label-lg uppercase text-dark-on-surface-bright">YASHWANT KUMAR</span>
+          <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">ENGINEER × STRATEGIST × BUILDER.</span>
+        </div>
+      </div>
+      <p class="font-body text-body-md text-dark-on-surface-variant italic">
+        &#34;Made with curiosity, a little caffeine and probably too many iterations.&#34;
+      </p>
+    </div>
+  </footer>
+
+  <!-- RESUME SUMMARY MODAL -->
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden bg-dark-surface/90 flex items-center justify-center p-6" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="max-w-2xl w-full bg-dark-surface-container-low border border-dark-outline rounded-md p-8 flex flex-col gap-6">
+      <div class="flex items-center justify-between border-b border-dark-outline-variant pb-4">
+        <div>
+          <h3 id="resume-modal-title" class="font-headline text-headline-lg text-dark-on-surface-bright">YASHWANT KUMAR — EXECUTIVE BRIEF</h3>
+          <p class="font-label text-label-sm uppercase text-dark-primary">MBA CANDIDATE, IIM ROHTAK · B.TECH CSE · INCOMING EY INTERN</p>
+        </div>
+        <button id="close-resume-btn" type="button" aria-label="Close resume summary" class="w-10 h-10 rounded-sm bg-dark-surface border border-dark-outline flex items-center justify-center text-dark-on-surface hover:border-dark-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-6 font-body text-body-md text-dark-on-surface">
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm uppercase text-dark-secondary">EXPERIENCE</span>
+          <p><strong>Dignity of Noble</strong> — Flutter Developer Intern (Apr–Sep 2025)</p>
+          <p><strong>CodeClouds IT Solutions</strong> — App Dev Intern (Aug 2024–Feb 2025)</p>
+          <p><strong>Placement Committee, IIM Rohtak</strong> — Coordinator (2026–27)</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm uppercase text-dark-tertiary">CREDENTIALS</span>
+          <p>CAT 2025: 98.69%ile (LRDI: 99.66%ile)</p>
+          <p>B.Tech CSE (GCECT, 2021–25): 90.80%</p>
+          <p>2× NDA Written Qualifier · IIT BHU Debate 2nd</p>
+        </div>
+      </div>
+      <p class="font-label text-label-sm text-dark-on-surface-variant">
+        Use the Stitch Canvas toolbar Export or View Code controls to save this portfolio artifact.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Opening Sequence (Brief & Skippable)
+      var overlay = document.getElementById('intro-overlay');
+      var bar = document.getElementById('intro-bar');
+      var pct = document.getElementById('intro-pct');
+      var skipBtn = document.getElementById('skip-intro-btn');
+      var lines = document.querySelectorAll('.intro-line');
+
+      function dismissIntro() {
+        if (!overlay) return;
+        overlay.style.opacity = '0';
+        overlay.style.pointerEvents = 'none';
+        setTimeout(function () {
+          overlay.style.display = 'none';
+        }, 450);
+      }
+
+      if (overlay) {
+        var progress = 0;
+        lines.forEach(function (line) {
+          line.style.transition = 'stroke-dashoffset 0.7s ease-out';
+          line.style.strokeDashoffset = '0';
+        });
+        var timer = setInterval(function () {
+          progress += 10;
+          if (progress > 100) progress = 100;
+          if (bar) bar.style.width = progress + '%';
+          if (pct) pct.textContent = (progress < 10 ? '0' : '') + progress + '%';
+          if (progress >= 100) {
+            clearInterval(timer);
+            setTimeout(dismissIntro, 220);
+          }
+        }, 70);
+        if (skipBtn) {
+          skipBtn.addEventListener('click', function () {
+            clearInterval(timer);
+            dismissIntro();
+          });
+        }
+      }
+
+      // 2. Scroll Reveal & Nav State
+      var nav = document.getElementById('main-nav');
+      window.addEventListener('scroll', function () {
+        if (!nav) return;
+        if (window.scrollY > 40) {
+          nav.classList.add('bg-dark-surface/95', 'border-dark-outline-variant');
+        } else {
+          nav.classList.remove('bg-dark-surface/95', 'border-dark-outline-variant');
+        }
+      }, { passive: true });
+
+      var revealEls = document.querySelectorAll('.reveal-line');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) e.target.classList.add('is-visible');
+          });
+        }, { threshold: 0.15 });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // 3. Signature 3D Object ("THREE SYSTEMS. ONE INTERSECTION.")
+      var container = document.getElementById('hero-3d-container');
+      var canvas3d = document.getElementById('signature-3d-canvas');
+      var sceneStateLabel = document.getElementById('scene-state-label');
+      if (container && canvas3d && typeof THREE !== 'undefined') {
+        try {
+          var scene = new THREE.Scene();
+          var w = container.clientWidth || 500;
+          var h = container.clientHeight || 540;
+          var camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+          camera.position.set(0, 0, 7.2);
+
+          var renderer = new THREE.WebGLRenderer({ canvas: canvas3d, alpha: true, antialias: true });
+          renderer.setSize(w, h);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+          var rootGroup = new THREE.Group();
+          scene.add(rootGroup);
+
+          // Structure A: Geometric Engineering Framework (Steel Blue)
+          var geoA = new THREE.IcosahedronGeometry(1.75, 1);
+          var wireA = new THREE.WireframeGeometry(geoA);
+          var matA = new THREE.LineBasicMaterial({ color: 0x7995C6, transparent: true, opacity: 0.65 });
+          var structA = new THREE.LineSegments(wireA, matA);
+          rootGroup.add(structA);
+
+          // Structure B: Organizational Network Nodes (Champagne Gold)
+          var structB = new THREE.Group();
+          var nodeGeo = new THREE.SphereGeometry(0.055, 12, 12);
+          var nodeMat = new THREE.MeshBasicMaterial({ color: 0xD7B982 });
+          for (var i = 0; i < 24; i++) {
+            var phi = Math.acos(1 - 2 * (i + 0.5) / 24);
+            var theta = Math.PI * (1 + Math.sqrt(5)) * i;
+            var mesh = new THREE.Mesh(nodeGeo, nodeMat);
+            mesh.position.set(
+              2.15 * Math.sin(phi) * Math.cos(theta),
+              2.15 * Math.sin(phi) * Math.sin(theta),
+              2.15 * Math.cos(phi)
+            );
+            structB.add(mesh);
+          }
+          rootGroup.add(structB);
+
+          // Structure C: Converging Luminous Filaments & Smoked Core (Burnt Orange)
+          var torusGeo = new THREE.TorusGeometry(2.35, 0.014, 12, 96);
+          var torusMat = new THREE.MeshBasicMaterial({ color: 0xFF683D, transparent: true, opacity: 0.85 });
+          var ring1 = new THREE.Mesh(torusGeo, torusMat);
+          ring1.rotation.x = Math.PI / 3;
+          var ring2 = new THREE.Mesh(torusGeo, new THREE.MeshBasicMaterial({ color: 0xF2EFE8, transparent: true, opacity: 0.3 }));
+          ring2.rotation.y = Math.PI / 4;
+          rootGroup.add(ring1);
+          rootGroup.add(ring2);
+
+          var targetX = 0, targetY = 0;
+          window.addEventListener('mousemove', function (e) {
+            targetX = (e.clientX / window.innerWidth - 0.5) * 0.6;
+            targetY = (e.clientY / window.innerHeight - 0.5) * 0.6;
+          }, { passive: true });
+
+          function animate3D() {
+            requestAnimationFrame(animate3D);
+            var scrollRatio = Math.min(window.scrollY / 900, 1);
+            structA.rotation.y += 0.0025;
+            structA.rotation.x += 0.0012;
+            structB.rotation.y -= 0.0018;
+            ring1.rotation.z += 0.003;
+            ring2.rotation.x -= 0.002;
+
+            rootGroup.rotation.y += (targetX - rootGroup.rotation.y) * 0.05;
+            rootGroup.rotation.x += (targetY - rootGroup.rotation.x) * 0.05;
+            var scaleVal = 1 + scrollRatio * 0.12;
+            structA.scale.set(scaleVal, scaleVal, scaleVal);
+            if (sceneStateLabel) {
+              sceneStateLabel.textContent = scrollRatio > 0.35 ? 'MODE: CONVERGING SYSTEMS' : 'MODE: ARCHITECTURAL MATRIX';
+            }
+            renderer.render(scene, camera);
+          }
+          animate3D();
+        } catch (err) {
+          // Graceful WebGL fallback
+        }
+      }
+
+      // 4. About Section: Evolution Lens Switcher
+      var lensData = {
+        engineer: {
+          title: '01 — The Engineer',
+          hub: 'CORE RUNTIME', hubSub: 'Systems & APIs',
+          n1: ['CLIENT / UI', 'Flutter & Interfaces'],
+          n2: ['DATA LAYER', 'SQL & Ledger'],
+          n3: ['SMART LOGIC', 'Contracts & Rules'],
+          n4: ['ACCESS CONTROL', 'Security & Integrity'],
+          stroke: '#7995C6',
+          caption: 'A foundation in Computer Science and Engineering: software architecture, databases, REST APIs, and technical problem-solving.'
+        },
+        operator: {
+          title: '02 — The Operator & Strategist',
+          hub: 'COORDINATION HUB', hubSub: 'IIM Rohtak Ops',
+          n1: ['RECRUITERS', '210+ Engagements'],
+          n2: ['STUDENTS', '630+ Cohort'],
+          n3: ['DRIVES', '100+ Processes'],
+          n4: ['CORPORATES', '50+ Campus Visits'],
+          stroke: '#D7B982',
+          caption: 'Exposure to complex stakeholder coordination, placement operations, sponsorship acquisition, and management execution.'
+        },
+        consultant: {
+          title: '03 — The Technology Consultant',
+          hub: 'VALUE CREATION', hubSub: 'Tech × Business',
+          n1: ['ARCHITECTURE', 'Scalable Systems'],
+          n2: ['DECISIONS', 'Data & Strategy'],
+          n3: ['PEOPLE', 'Stakeholder Alignment'],
+          n4: ['TRANSFORMATION', 'Measurable Impact'],
+          stroke: '#FF683D',
+          caption: 'The convergence of engineering rigor, business clarity, and human problem-solving.'
+        }
+      };
+
+      document.querySelectorAll('.lens-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-lens');
+          var d = lensData[key];
+          if (!d) return;
+          document.querySelectorAll('.lens-tab').forEach(function (b) {
+            b.className = 'lens-tab px-3 py-1.5 rounded-sm font-label text-label-sm uppercase bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline';
+          });
+          btn.className = 'lens-tab px-3 py-1.5 rounded-sm font-label text-label-sm uppercase bg-dark-secondary text-dark-on-secondary';
+          document.getElementById('lens-title').textContent = d.title;
+          document.getElementById('lens-caption').textContent = d.caption;
+          document.getElementById('evo-hub-label').textContent = d.hub;
+          document.getElementById('evo-hub-sub').textContent = d.hubSub;
+          document.getElementById('evo-n1-title').textContent = d.n1[0];
+          document.getElementById('evo-n1-sub').textContent = d.n1[1];
+          document.getElementById('evo-n2-title').textContent = d.n2[0];
+          document.getElementById('evo-n2-sub').textContent = d.n2[1];
+          document.getElementById('evo-n3-title').textContent = d.n3[0];
+          document.getElementById('evo-n3-sub').textContent = d.n3[1];
+          document.getElementById('evo-n4-title').textContent = d.n4[0];
+          document.getElementById('evo-n4-sub').textContent = d.n4[1];
+          document.querySelectorAll('#evolution-svg rect').forEach(function (r) {
+            r.setAttribute('stroke', d.stroke);
+          });
+        });
+      });
+
+      // 5. Organizational Engine Network Canvas
+      var opsCanvas = document.getElementById('ops-network-canvas');
+      var activeCluster = 'recruiters';
+      var clusterMeta = {
+        recruiters: { label: 'HIGHLIGHT: RECRUITER ENGAGEMENTS (210+)', color: '#FF683D', desc: 'Coordinating outreach, scheduling, and institutional alignment across 210+ recruiter engagements while maintaining communication between corporate teams and campus operations.' },
+        students: { label: 'HIGHLIGHT: STUDENT COHORT (630+)', color: '#7995C6', desc: 'Supporting 630+ students through structured preparation, communication workflows, and transparent placement process coordination.' },
+        drives: { label: 'HIGHLIGHT: RECRUITMENT DRIVES (100+)', color: '#D7B982', desc: 'Orchestrating 100+ sequential recruitment drives involving multi-round assessments, interview logistics, and real-time stakeholder updates.' },
+        corporate: { label: 'HIGHLIGHT: CORPORATE VISITS (50+)', color: '#F7F7F4', desc: 'Managing 50+ on-campus corporate visits and hospitality alongside core team sponsorship acquisition initiatives.' }
+      };
+
+      function drawOpsNetwork() {
+        if (!opsCanvas) return;
+        var ctx = opsCanvas.getContext('2d');
+        var cw = opsCanvas.parentElement.clientWidth || 600;
+        var ch = opsCanvas.parentElement.clientHeight || 320;
+        opsCanvas.width = cw;
+        opsCanvas.height = ch;
+        ctx.clearRect(0, 0, cw, ch);
+        var cx = cw / 2, cy = ch / 2;
+
+        var clusters = [
+          { id: 'recruiters', x: cx - 170, y: cy - 80, count: 16, color: '#FF683D', label: 'RECRUITERS' },
+          { id: 'students', x: cx + 170, y: cy - 80, count: 22, color: '#7995C6', label: 'STUDENTS' },
+          { id: 'drives', x: cx - 170, y: cy + 80, count: 14, color: '#D7B982', label: 'OPERATIONS' },
+          { id: 'corporate', x: cx + 170, y: cy + 80, count: 12, color: '#F7F7F4', label: 'CORPORATE' }
+        ];
+
+        clusters.forEach(function (cl) {
+          var isAct = cl.id === activeCluster;
+          ctx.strokeStyle = isAct ? cl.color : '#2C303A';
+          ctx.lineWidth = isAct ? 1.8 : 0.8;
+          for (var i = 0; i < cl.count; i++) {
+            var ang = (i / cl.count) * Math.PI * 2;
+            var rx = cl.x + Math.cos(ang) * (isAct ? 58 : 44);
+            var ry = cl.y + Math.sin(ang) * (isAct ? 44 : 32);
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(rx, ry);
+            ctx.stroke();
+
+            ctx.fillStyle = isAct ? cl.color : '#9699A2';
+            ctx.beginPath();
+            ctx.arc(rx, ry, isAct ? 3 : 2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = isAct ? cl.color : '#9699A2';
+          ctx.font = '500 11px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(cl.label, cl.x, cl.y + 4);
+        });
+
+        ctx.fillStyle = '#08090B';
+        ctx.strokeStyle = '#FF683D';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#F7F7F4';
+        ctx.font = '500 10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('HUB', cx, cy + 3);
+      }
+
+      document.querySelectorAll('.ops-metric-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCluster = btn.getAttribute('data-cluster');
+          document.querySelectorAll('.ops-metric-btn').forEach(function (b) {
+            b.classList.remove('border-dark-primary');
+            b.classList.add('border-dark-outline-variant');
+          });
+          btn.classList.remove('border-dark-outline-variant');
+          btn.classList.add('border-dark-primary');
+          var meta = clusterMeta[activeCluster];
+          if (meta) {
+            document.getElementById('ops-active-label').textContent = meta.label;
+            document.getElementById('ops-cluster-desc').textContent = meta.desc;
+          }
+          drawOpsNetwork();
+        });
+      });
+      drawOpsNetwork();
+
+      // 6. Dignity of Noble Stage Switcher
+      var dignityStages = {
+        ui: ['STAGE 01 · USER INTERFACE', 'Responsive mobile views built in Flutter, translating stakeholder workflows into clean, accessible screens with consistent state feedback.'],
+        modules: ['STAGE 02 · FLUTTER MODULES', 'Scalable, maintainable Dart modules separating presentation widgets from state and service orchestration.'],
+        apis: ['STAGE 03 · REST APIs', 'Structured HTTP request/response integration with error handling, payload parsing, and asynchronous state updates.'],
+        backend: ['STAGE 04 · BACKEND SERVICES', 'End-to-end data persistence and synchronization verified through systematic debugging, testing, and QA.']
+      };
+      document.querySelectorAll('.dignity-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-dignity');
+          document.querySelectorAll('.dignity-btn').forEach(function (b) {
+            b.className = 'dignity-btn p-4 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-outline text-left flex flex-col gap-1';
+          });
+          btn.className = 'dignity-btn p-4 rounded-sm bg-dark-surface-container border border-dark-secondary text-left flex flex-col gap-1';
+          document.getElementById('dignity-stage-tag').textContent = dignityStages[key][0];
+          document.getElementById('dignity-stage-text').textContent = dignityStages[key][1];
+        });
+      });
+
+      // 7. CodeClouds VMS Tabs & Interactive Check-In
+      document.querySelectorAll('.vms-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-vms');
+          document.querySelectorAll('.vms-tab').forEach(function (t) {
+            t.className = 'vms-tab px-3 py-1 rounded-sm font-label text-label-sm uppercase bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline';
+          });
+          tab.className = 'vms-tab px-3 py-1 rounded-sm font-label text-label-sm uppercase bg-dark-primary text-dark-on-primary';
+          document.querySelectorAll('.vms-panel').forEach(function (p) { p.classList.add('hidden'); });
+          var panel = document.getElementById('vms-panel-' + target);
+          if (panel) panel.classList.remove('hidden');
+        });
+      });
+      var vmsBtn = document.getElementById('vms-checkin-btn');
+      if (vmsBtn) {
+        vmsBtn.addEventListener('click', function () {
+          var n = document.getElementById('vms-name-input').value || 'Guest Visitor';
+          var h = document.getElementById('vms-host-input').value || 'Reception';
+          document.getElementById('vms-badge-name').textContent = n;
+          document.getElementById('vms-badge-host').textContent = h;
+          document.getElementById('vms-badge-status').textContent = 'CHECKED IN · PASS ACTIVE';
+        });
+      }
+
+      // 8. Flagship Blockchain Architecture Interactive Nodes
+      var archSpecs = {
+        user: ['AUTHORIZED USER', 'Clinicians, patients, and authorized researchers initiating record requests.', 'Ensures only authenticated participants enter the healthcare data workflow.', 'Interacts with the Application Layer using verified identity credentials.'],
+        app: ['APPLICATION LAYER', 'Client-facing interface for viewing, uploading, and managing EHR metadata.', 'Provides an intuitive, auditable surface without exposing raw cryptographic complexity.', 'Routes user actions to the Access Control layer.'],
+        access: ['ACCESS CONTROL', 'Role-based and policy-driven verification gate.', 'Prevents unauthorized reads or writes before any contract execution occurs.', 'Validates permissions and forwards authorized calls to Smart Contracts.'],
+        contracts: ['SMART CONTRACTS', 'Programmatic rules governing electronic health record creation, updates, and consent verification.', 'Eliminates single-point tampering and enforces deterministic auditability across institutions.', 'Receives validated requests from Access Control and commits immutable state transitions to the Permissioned Blockchain.'],
+        blockchain: ['PERMISSIONED BLOCKCHAIN', 'Distributed ledger restricted to verified healthcare participants.', 'Guarantees privacy, data integrity, and tamper-evident audit trails.', 'Stores cryptographic proofs and pointers for Healthcare Records.'],
+        records: ['HEALTHCARE RECORDS', 'Structured electronic health records protected by cryptographic integrity.', 'Preserves longitudinal medical history reliably.', 'Accessed by authorized applications and privacy-preserving Federated Learning pipelines.'],
+        federated: ['FEDERATED LEARNING SYSTEM', 'Distributed machine learning training across decentralized healthcare institutions.', 'Enables model training on clinical insights without centralizing sensitive patient records.', 'Reads permissioned, verified record references governed by the blockchain access layer.']
+      };
+      document.querySelectorAll('.arch-node').forEach(function (node) {
+        node.addEventListener('click', function () {
+          var key = node.getAttribute('data-arch');
+          var s = archSpecs[key];
+          if (!s) return;
+          document.getElementById('arch-spec-title').textContent = s[0];
+          document.getElementById('arch-spec-what').textContent = s[1];
+          document.getElementById('arch-spec-why').textContent = s[2];
+          document.getElementById('arch-spec-how').textContent = s[3];
+        });
+      });
+
+      // 9. GitHub Repository Explorer (Verified cached data + live API refresh)
+      var verifiedRepos = [
+        { name: 'Data_Analytics-Model', description: 'Analytical modeling repository.', language: 'Python', stars: 0, forks: 0, updated_at: '2026-07-21', html_url: 'https://github.com/niNja2910/Data_Analytics-Model', fork: false },
+        { name: 'mantra_masala', description: 'Good Job', language: 'TypeScript', stars: 0, forks: 0, updated_at: '2026-12-17', html_url: 'https://github.com/niNja2910/mantra_masala', fork: false },
+        { name: 'masala-e-mantra', description: 'Swaad Follows', language: 'TypeScript', stars: 0, forks: 0, updated_at: '2026-12-17', html_url: 'https://github.com/niNja2910/masala-e-mantra', fork: false },
+        { name: 'Voice-Assistant-Chatbot', description: 'AI Text-to-Speech Voice Assistant', language: 'Makefile', stars: 0, forks: 3, updated_at: '2024-07-14', html_url: 'https://github.com/niNja2910/Voice-Assistant-Chatbot', fork: false },
+        { name: 'TBFL', description: 'Web application project.', language: 'Vue', stars: 0, forks: 0, updated_at: '2024-11-25', html_url: 'https://github.com/niNja2910/TBFL', fork: false },
+        { name: 'AttendancePortal', description: 'Web-based attendance portal.', language: 'HTML', stars: 0, forks: 0, updated_at: '2026-10-12', html_url: 'https://github.com/niNja2910/AttendancePortal', fork: false },
+        { name: 'Saksham', description: 'Web project hosted on GitHub Pages.', language: 'HTML', stars: 0, forks: 0, updated_at: '2026-08-08', html_url: 'https://github.com/niNja2910/Saksham', fork: false },
+        { name: 'HealthFederated-Blockchain', description: 'Federated learning & blockchain healthcare reference fork.', language: '—', stars: 0, forks: 0, updated_at: '2025-04-10', html_url: 'https://github.com/niNja2910/HealthFederated-Blockchain', fork: true },
+        { name: 'Complete-Dating-App', description: 'Production-ready dating app built with Flutter, FastAPI & PostgreSQL.', language: '—', stars: 0, forks: 0, updated_at: '2026-07-21', html_url: 'https://github.com/niNja2910/Complete-Dating-App', fork: true }
+      ];
+      var ghFilter = 'original';
+      var ghLimit = 6;
+
+      function renderRepos(list) {
+        var grid = document.getElementById('github-grid');
+        if (!grid) return;
+        var filtered = ghFilter === 'original' ? list.filter(function (r) { return !r.fork; }) : list;
+        var shown = filtered.slice(0, ghLimit);
+        grid.innerHTML = shown.map(function (r) {
+          var lang = r.language || '—';
+          var upd = (r.updated_at || '').slice(0, 10);
+          var badge = r.fork ? 'FORK' : 'ORIGINAL';
+          var badgeColor = r.fork ? 'text-dark-on-surface-variant border-dark-outline-variant' : 'text-dark-secondary border-dark-secondary/40';
+          return '<a href="' + r.html_url + '" target="_blank" rel="noopener noreferrer" class="group p-5 rounded-sm bg-dark-surface border border-dark-outline-variant hover:border-dark-secondary flex flex-col justify-between gap-4 transition-colors">' +
+            '<div class="flex flex-col gap-2">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="px-2 py-0.5 rounded-sm border font-label text-label-sm uppercase ' + badgeColor + '">' + badge + '</span>' +
+                '<span class="font-label text-label-sm text-dark-on-surface-variant">' + lang + '</span>' +
+              '</div>' +
+              '<h4 class="font-title text-title-lg text-dark-on-surface-bright group-hover:text-dark-secondary transition-colors">' + r.name + '</h4>' +
+              '<p class="font-body text-body-md text-dark-on-surface-variant">' + (r.description || 'Repository on GitHub') + '</p>' +
+            '</div>' +
+            '<div class="flex items-center justify-between pt-3 border-t border-dark-outline-variant font-label text-label-sm text-dark-on-surface-variant">' +
+              '<span>★ ' + (r.stars || 0) + ' · ⑂ ' + (r.forks || 0) + '</span>' +
+              '<span>' + upd + '</span>' +
+            '</div>' +
+          '</a>';
+        }).join('');
+      }
+      renderRepos(verifiedRepos);
+
+      // Attempt live GitHub API refresh gracefully
+      fetch('https://api.github.com/users/niNja2910/repos?sort=updated&per_page=20')
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (Array.isArray(data) && data.length > 0) {
+            verifiedRepos = data.map(function (r) {
+              return {
+                name: r.name,
+                description: r.description,
+                language: r.language,
+                stars: r.stargazers_count,
+                forks: r.forks_count,
+                updated_at: r.updated_at,
+                html_url: r.html_url,
+                fork: r.fork
+              };
+            });
+            renderRepos(verifiedRepos);
+            var st = document.getElementById('github-status');
+            if (st) st.textContent = 'Live synced with GitHub API · github.com/niNja2910';
+          }
+        })
+        .catch(function () { /* keep verified cached data */ });
+
+      document.querySelectorAll('.gh-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          ghFilter = btn.getAttribute('data-gh-filter');
+          document.querySelectorAll('.gh-filter-btn').forEach(function (b) {
+            b.className = 'gh-filter-btn px-3 py-1.5 rounded-sm font-label text-label-sm uppercase bg-dark-surface border border-dark-outline text-dark-on-surface-variant';
+          });
+          btn.className = 'gh-filter-btn px-3 py-1.5 rounded-sm font-label text-label-sm uppercase bg-dark-secondary text-dark-on-secondary';
+          renderRepos(verifiedRepos);
+        });
+      });
+
+      var toggleMoreBtn = document.getElementById('github-toggle-more');
+      if (toggleMoreBtn) {
+        toggleMoreBtn.addEventListener('click', function () {
+          ghLimit = ghLimit === 6 ? 20 : 6;
+          toggleMoreBtn.textContent = ghLimit === 6 ? 'Show All Repositories ↓' : 'Show Curated Top 6 ↑';
+          renderRepos(verifiedRepos);
+        });
+      }
+
+      // 10. Capability Constellation
+      var capData = {
+        engineering: {
+          tag: 'CLUSTER 01 · ENGINEERING',
+          title: 'Engineering Foundations',
+          pills: ['Flutter', 'Dart', 'Python', 'REST APIs', 'Software Architecture', 'Blockchain Fundamentals'],
+          evidence: 'Dignity of Noble (Flutter & REST APIs), CodeClouds IT Solutions (Visitor Management System & Clean Architecture), and Healthcare Blockchain System (2025).'
+        },
+        analytics: {
+          tag: 'CLUSTER 02 · ANALYTICS & SYSTEMS',
+          title: 'Analytics & Systems',
+          pills: ['SQL', 'Excel', 'Analytical Thinking', 'Data-Oriented Problem-Solving'],
+          evidence: 'CAT 2025 LRDI 99.66 percentile, Data_Analytics-Model repository, and structured systems design.'
+        },
+        business: {
+          tag: 'CLUSTER 03 · BUSINESS & STRATEGY',
+          title: 'Business & Strategy',
+          pills: ['Business Understanding', 'Structured Problem-Solving', 'Stakeholder Management', 'Strategic Thinking'],
+          evidence: 'MBA / PGP at IIM Rohtak (2026–28), Top 10 Percentile in Product Matters 3.0 (IIT Guwahati), and Incoming Technology Consulting Intern at EY.'
+        },
+        leadership: {
+          tag: 'CLUSTER 04 · LEADERSHIP & EXECUTION',
+          title: 'Leadership & Execution',
+          pills: ['Communication', 'Coordination', 'Negotiation', 'Recruitment Operations', 'Event Management'],
+          evidence: 'Placement Coordinator at IIM Rohtak (210+ recruiter engagements, 630+ students, 100+ drives, 50+ corporate visits) & 2nd Place at IIT BHU Debate.'
+        }
+      };
+      document.querySelectorAll('.cap-node').forEach(function (node) {
+        function activateCap() {
+          var k = node.getAttribute('data-cap');
+          var d = capData[k];
+          if (!d) return;
+          document.getElementById('cap-tag').textContent = d.tag;
+          document.getElementById('cap-title').textContent = d.title;
+          document.getElementById('cap-evidence').textContent = d.evidence;
+          document.getElementById('cap-pills').innerHTML = d.pills.map(function (p) {
+            return '<span class="px-3 py-1 rounded-sm bg-dark-surface border border-dark-outline font-label text-label-sm text-dark-on-surface">' + p + '</span>';
+          }).join('');
+        }
+        node.addEventListener('click', activateCap);
+        node.addEventListener('mouseenter', activateCap);
+      });
+
+      // 11. Human Side Perspective Cycler
+      var humanIdx = 0;
+      var cycleBtn = document.getElementById('cycle-human-btn');
+      var humanCards = document.querySelectorAll('.human-card');
+      if (cycleBtn && humanCards.length) {
+        cycleBtn.addEventListener('click', function () {
+          humanCards[humanIdx].classList.remove('border-dark-primary');
+          humanCards[humanIdx].classList.add('border-dark-outline-variant');
+          humanCards[humanIdx].querySelector('p').classList.replace('text-dark-on-surface-bright', 'text-dark-on-surface-variant');
+          humanIdx = (humanIdx + 1) % humanCards.length;
+          humanCards[humanIdx].classList.remove('border-dark-outline-variant');
+          humanCards[humanIdx].classList.add('border-dark-primary');
+          humanCards[humanIdx].querySelector('p').classList.replace('text-dark-on-surface-variant', 'text-dark-on-surface-bright');
+        });
+      }
+
+      // 12. Copy Email & Resume Modal
+      var copyBtn = document.getElementById('copy-email-btn');
+      var copyLbl = document.getElementById('copy-email-label');
+      if (copyBtn && copyLbl) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('yashwantkumar.connect@gmail.com').catch(function () {});
+          }
+          copyLbl.textContent = 'Copied to Clipboard';
+          setTimeout(function () { copyLbl.textContent = 'Copy Email Address'; }, 2000);
+        });
+      }
+
+      var resumeModal = document.getElementById('resume-modal');
+      function openResume() { if (resumeModal) resumeModal.classList.remove('hidden'); }
+      function closeResume() { if (resumeModal) resumeModal.classList.add('hidden'); }
+      var openBtn1 = document.getElementById('open-resume-btn');
+      var openBtn2 = document.getElementById('footer-resume-btn');
+      var closeBtn = document.getElementById('close-resume-btn');
+      if (openBtn1) openBtn1.addEventListener('click', openResume);
+      if (openBtn2) openBtn2.addEventListener('click', openResume);
+      if (closeBtn) closeBtn.addEventListener('click', closeResume);
+    })();
+  </script>
+
+
+</body></html>
