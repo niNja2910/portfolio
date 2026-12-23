@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface IntroOverlayProps {
   onComplete: () => void;
@@ -8,6 +8,11 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
   const [progress, setProgress] = useState(0);
   const [fading, setFading] = useState(false);
   const [linesDrawn, setLinesDrawn] = useState(false);
+  const timersRef = useRef<{
+    interval: number;
+    dismissTimer: number;
+    finishTimer: number;
+  }>({ interval: 0, dismissTimer: 0, finishTimer: 0 });
 
   useEffect(() => {
     const prefersReduced =
@@ -20,34 +25,35 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
 
     const drawRaf = requestAnimationFrame(() => setLinesDrawn(true));
     let current = 0;
-    let dismissTimer = 0;
-    let finishTimer = 0;
 
-    const interval = window.setInterval(() => {
-      current = Math.min(current + 12, 100);
+    timersRef.current.interval = window.setInterval(() => {
+      current = Math.min(current + 2, 100);
       setProgress(current);
       if (current >= 100) {
-        window.clearInterval(interval);
-        dismissTimer = window.setTimeout(() => {
+        window.clearInterval(timersRef.current.interval);
+        timersRef.current.dismissTimer = window.setTimeout(() => {
           setFading(true);
-          finishTimer = window.setTimeout(() => {
+          timersRef.current.finishTimer = window.setTimeout(() => {
             onComplete();
-          }, 420);
-        }, 180);
+          }, 700);
+        }, 450);
       }
-    }, 65);
+    }, 50);
 
     return () => {
       cancelAnimationFrame(drawRaf);
-      window.clearInterval(interval);
-      window.clearTimeout(dismissTimer);
-      window.clearTimeout(finishTimer);
+      window.clearInterval(timersRef.current.interval);
+      window.clearTimeout(timersRef.current.dismissTimer);
+      window.clearTimeout(timersRef.current.finishTimer);
     };
   }, [onComplete]);
 
   const handleSkip = () => {
+    window.clearInterval(timersRef.current.interval);
+    window.clearTimeout(timersRef.current.dismissTimer);
+    window.clearTimeout(timersRef.current.finishTimer);
     setFading(true);
-    window.setTimeout(onComplete, 200);
+    timersRef.current.finishTimer = window.setTimeout(onComplete, 250);
   };
 
   const formattedPct = `${progress < 10 ? '0' : ''}${progress}%`;
@@ -56,7 +62,7 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
     <div
       id="intro-overlay"
       aria-label="Opening introduction"
-      className={`intro-overlay-root fixed inset-0 z-50 flex flex-col items-center justify-center bg-dark-surface transition-opacity duration-300 ease-surface-enter ${
+      className={`intro-overlay-root fixed inset-0 z-50 flex flex-col items-center justify-center bg-dark-surface transition-opacity duration-700 ease-surface-enter ${
         fading ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
@@ -78,7 +84,10 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
             strokeWidth="1"
             strokeDasharray="60"
             strokeDashoffset={linesDrawn ? 0 : 60}
-            style={{ transition: 'stroke-dashoffset 0.7s ease-out' }}
+            style={{
+              transition:
+                'stroke-dashoffset 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0s',
+            }}
           />
           <line
             x1="80"
@@ -89,7 +98,10 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
             strokeWidth="1"
             strokeDasharray="60"
             strokeDashoffset={linesDrawn ? 0 : 60}
-            style={{ transition: 'stroke-dashoffset 0.7s ease-out' }}
+            style={{
+              transition:
+                'stroke-dashoffset 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s',
+            }}
           />
           <line
             x1="80"
@@ -100,9 +112,23 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
             strokeWidth="1"
             strokeDasharray="60"
             strokeDashoffset={linesDrawn ? 0 : 60}
-            style={{ transition: 'stroke-dashoffset 0.7s ease-out' }}
+            style={{
+              transition:
+                'stroke-dashoffset 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s',
+            }}
           />
-          <polygon points="80,20 132,110 28,110" fill="none" stroke="#2C303A" strokeWidth="1" />
+          <polygon
+            points="80,20 132,110 28,110"
+            fill="none"
+            stroke="#2C303A"
+            strokeWidth="1"
+            strokeDasharray="320"
+            strokeDashoffset={linesDrawn ? 0 : 320}
+            style={{
+              transition:
+                'stroke-dashoffset 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s',
+            }}
+          />
           <text
             x="80"
             y="88"
@@ -111,6 +137,10 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
             fontFamily="Instrument Serif, Georgia, serif"
             fontSize="32"
             letterSpacing="4"
+            style={{
+              opacity: linesDrawn ? 1 : 0,
+              transition: 'opacity 1.2s ease-out 0.35s',
+            }}
           >
             YK
           </text>
@@ -119,7 +149,7 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
         <div className="flex items-center gap-4">
           <div className="h-px w-40 overflow-hidden bg-dark-outline-variant">
             <div
-              className="h-full bg-dark-primary transition-all duration-150"
+              className="h-full bg-dark-primary transition-all duration-100 ease-linear"
               style={{ width: `${progress}%` }}
             />
           </div>
